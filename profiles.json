@@ -66,6 +66,9 @@
       "sentry-bugfix",
       "sentry-perf"
     ],
+    "stately": [
+      "stately"
+    ],
     "macos": [
       "nix-darwin"
     ]
