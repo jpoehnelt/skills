@@ -35,6 +35,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 
 ## Forms
 
+- Identify what a settings change commits before choosing how to save it. Prefer an explicit save for changes to access or groups of settings that users should review together. For contextual actions, compare editable values to saved values. Keep a way to close a separate editor when there are no changes.
 - Validate with a colocated schema. With Superforms and Effect Schema: server `superValidate(effect(schema))` and `fail(400, { form })` on errors; client `superForm(data.form, { validators: effectClient(schema) })`. Trim before length or email checks.
 - Return generic client messages on service failure and log detail server-side.
 
@@ -53,6 +54,7 @@ Component tests assert behavior, contracts, and ARIA semantics, never CSS classe
 - Isolated component change: a focused Storybook story is enough. Run the app when routing, loaders, persistence, or cross-component interaction need verification.
 - Start the dev server with a dynamic port (`--port 0` when supported) and poll its health endpoint until HTTP 200 before navigating in a browser.
 - Verify `scrollWidth <= clientWidth` at **360px** and **1280px** with long realistic data (64-character identifiers, wide tables, editor toolbars), in both light and dark modes, by keyboard only, and with reduced motion on.
+- When form actions appear after an edit, verify that the focused field stays in place and that related buttons wrap together in narrow containers.
 - For landing pages, review the first viewport and full page at both widths against the UI chrome rules in `comms-unslop`. Check the rendered output of shared components for labels the page itself may never declare.
 - Capture and embed screenshots for the PR (never ask the user to open `localhost`); use `ui-audit-loop` for full multi-route visual audits. After a cross-cutting CSS or layout pass, re-capture every referenced screenshot target so no stale images remain.
 
