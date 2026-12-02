@@ -31,6 +31,7 @@ Fetch PR comments and locate the repo's reg-suit sticky comment. Parse its embed
 ## Capture rules
 
 - Size stories explicitly in pixels rather than viewport units (`min-h-screen`, `w-screen`, `100vh`) so iframe sizing stays deterministic. See `svelte-ui-delivery` for story structure.
+- Never put `@container` (`container-type: inline-size`) on a story's outermost wrapper under `fitToContent`: it has zero intrinsic inline width and collapses the capture into a narrow strip. Give the outer wrapper a fixed pixel width (for example `w-[960px] max-w-full`) and place `@container` inside it.
 - Register new visual stories in the repo's visual catalog in the same commit when auto-discovery is not enabled.
 - Never approve baselines yourself or force-push over a stale base to hide `deleted > 0`.
 - In unattended or headless runs, post the classification and diff evidence for Class A or intentional Class D changes, then stop with a clear human-gate blocker instead of waiting for interactive input.

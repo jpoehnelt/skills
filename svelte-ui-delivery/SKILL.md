@@ -43,6 +43,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 
 - Keep stories few: one comprehensive gallery or matrix story per component or page, plus at most one interactive `play` story for keyboard, focus, or state. Fix accessibility-addon violations rather than silencing them.
 - If a Storybook MCP server is connected, read its story instructions first and use its test tool; otherwise verify props from source and existing stories.
+- Ground story fixtures in real domain values rather than invented hierarchy tiers or retired UI categories. Wrap container-query (`@container`) stories in a fixed pixel-width outer wrapper so `fitToContent` captures do not collapse.
 - Register new visual stories in the visual catalog in the same change when auto-discovery is off. Approving screenshot baselines is a human decision; route failing visual statuses to `reg-suit`.
 
 ## Tests
