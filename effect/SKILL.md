@@ -41,7 +41,7 @@ const load = Effect.fn("loadOrder")(function* (id: string) {
 
 - Narrow with `Effect.catchTag`/`catchTags`, never by comparing a `code` or message string. Use `Effect.catch` for general v4 error recovery, never v3 `Effect.catchAll`.
 - Lift a Promise API with `Effect.tryPromise({ try, catch: (cause) => new SpecificError({ cause }) })`. Never a zero-arg `catch` or one generic catch-all class. An unmapped throw stays a defect.
-- For a deliberate local fallback, use `Effect.orElseSucceed` with a one-line reason comment. Never hide a real failure with `Effect.catch(() => Effect.succeed(null))` or an unused catch binding.
+- For a deliberate local fallback, use `Effect.orElseSucceed` with a one-line reason comment, and return degraded status in the Effect's value (`{ value, degraded: true }`) rather than mutating a closure `let` inside `catchTag`/`Effect.sync`. Never hide a real failure with `Effect.catch(() => Effect.succeed(null))` or an unused catch binding.
 - Decode an error of unknown shape (RPC envelope, stored JSON, step failure) with a `Schema.Union` of the classes that operation admits, and derive the type from that schema.
 - The public wire shape is an explicit projection (`{ code, message }` plus public fields). Never encode the error class itself.
 - Defects (bugs, missing config, broken bindings, failed setup) stay defects. Do not wrap setup or pure factories in `Effect.try`, and do not `Effect.catchDefect`/`catchCause` them into a domain error.

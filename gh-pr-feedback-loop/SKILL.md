@@ -32,7 +32,7 @@ Each iteration:
 
 1. Refresh `pr-snapshot.mjs`; list failing checks and unresolved threads on the current head SHA. Ignore pure informational bots (`changeset-bot`, preview URL or status-only bots) that carry no actionable review feedback.
 2. Route CI failures to `gh-ci-triage`, visual-diff failures to `reg-suit`, and retired-path or migration proofs to `eng-cutover-verification`. Route deploy and secret failures to the repo's deploy guidance.
-3. Collect every actionable finding from all active reviewers on the current head SHA, apply and validate all fixes locally, and push **once per review round**. Never push per-finding commits.
+3. Collect every actionable finding from all active reviewers on the current head SHA, verify each reviewer's factual premise against real production callers before applying a suggested snippet (reply with file/line citations when a suggestion would regress live callers), apply and validate all fixes locally, and push **once per review round**. Never push per-finding commits.
 4. Use `--force-with-lease` only after rebasing a branch you own; on someone else's branch, merge the base instead. After a rebase, run `git range-diff <old-base>..<old-head> <new-base>..<new-head>` to confirm only intended changes moved.
 5. If a workflow pushes bot commits to the branch, `git pull --rebase` before the next push.
 6. Re-read threads before replying so you do not answer twice. Reply on each addressed thread, and resolve only threads you were asked to own. If a reply fails with "one pending review per pull request", submit or delete the pending review rather than falling back to a top-level comment.
