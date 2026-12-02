@@ -44,7 +44,7 @@ Then check drift by comparing secret names, never values, across the stack list,
 Identify the failing layer (build, secret fetch, plan, apply, or runtime) before retrying. Run [`scripts/deploy-snapshot.mjs`](scripts/deploy-snapshot.mjs) to inspect deploy workflow declarations and recent runs before acting. Use `gh-ci-triage` for build or test failures, and `cloudflare-gradual-release` for staged Cloudflare Workers rollouts.
 
 - Missing or empty secret: the deploy should fail before any cloud change. Fix the Infisical or CI value and rerun.
-- Adoption guards (a KV namespace or domain resolving to an unexpected resource, or a domain attached to another Worker): fix the input or detach deliberately. Do not use `--adopt` on ordinary deploys.
+- Adoption guards (a KV namespace or domain resolving to an unexpected resource, or a domain attached to another Worker): fix the input or detach deliberately. In `@alchemy.run/cloudflare` v2, omitting `domain` leaves it unmanaged; pass `domain: null` explicitly to detach. Do not use `--adopt` on ordinary deploys.
 - Build or apply error: rebuild through the task runner first, then rerun the same stage.
 - Unknown stage or unloaded environment: the stack should fail fast on a sentinel secret. Run through the repo's secret-injection wrapper (for example `infisical run --env=<env> --path=<path> -- ...`).
 - Release identity and readiness: verify the deployed commit SHA or version metadata separately from `/healthz` or `/ready`. A green CI run or healthy process does not prove the intended commit serves traffic.
