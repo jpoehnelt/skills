@@ -5,7 +5,7 @@ description: Visually audit rendered web pages with Playwright screenshots at de
 
 # UI audit loop
 
-Code and unit tests do not catch clipped mobile layouts, unreadable dark-mode contrast, broken favicons, or decorative slop. Capture real rendered screenshots, inspect every image, fix defects, and re-verify until zero P0 or P1 visual issues remain. Pair with `svelte-ui-delivery` for implementation rules, `comms-unslop` for copy and UI chrome, and `reg-suit` for CI visual baselines.
+Code and unit tests do not catch clipped mobile layouts, unreadable dark-mode contrast, broken favicons, or decorative slop. Capture real rendered screenshots, inspect every image, fix defects, and re-verify until zero P0 or P1 visual issues remain. Pair with `ui-delivery` (and framework skills such as `svelte-ui-delivery`) for design and implementation rules, `comms-unslop` for copy and UI chrome, and `reg-suit` for CI visual baselines.
 
 Repo facts (from AGENTS.md): local dev or preview start command (supporting dynamic port or printed URL), health-check URL, key routes to audit, seeded sign-in or auth state, Playwright and axe commands, live-vs-new asset parity baseline URL (for migrations), and screenshot artifact directory.
 

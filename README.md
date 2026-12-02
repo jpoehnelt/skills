@@ -27,7 +27,7 @@ Available profiles: `base`, `effect`, `svelte`, `cloudflare`, `drizzle`, `web-co
 
 - A skill that depends on a framework or platform starts with its name: `effect-`, `svelte-`, `alchemy-`, `cloudflare-`, `drizzle-`, `sentry-`, `reg-`.
 - A skill that drives the GitHub CLI starts with `gh-`.
-- Other skills start with a topic: `eng-` (engineering), `comms-` (communication), `agents-` (working with agents), `seo-` (search and SEO), `ui-` (UI auditing).
+- Other skills start with a topic: `eng-` (engineering), `comms-` (communication), `agents-` (working with agents), `seo-` (search and SEO), `ui-` (UI delivery and auditing).
 
 ## Repo facts
 
@@ -76,11 +76,12 @@ These skills hold no project-specific commands, paths, or names. Each one lists 
 | [agents-create-verification-skill](./agents-create-verification-skill/SKILL.md) | Generate a project-local skill that drives the real app like a user. |
 | [agents-autonomous-loops](./agents-autonomous-loops/SKILL.md) | Design or repair scheduled coding-agent loops with deduplication, open-PR caps, and out-of-band state. |
 
-### SEO and UI auditing
+### SEO and UI
 
 | Skill | Description |
 | --- | --- |
 | [seo-coach](./seo-coach/SKILL.md) | Guide SEO and AEO strategy, technical pre-ship checks, and tool selection in short, scannable replies. |
+| [ui-delivery](./ui-delivery/SKILL.md) | Design, implement, and verify web UI changes with UX research, accessibility, Storybook, and rendered evidence. |
 | [ui-audit-loop](./ui-audit-loop/SKILL.md) | Audit desktop and mobile pages with Playwright screenshots, axe contrast, overflow checks, and an anti-slop loop. |
 
 ### GitHub CLI
@@ -99,7 +100,7 @@ These skills hold no project-specific commands, paths, or names. Each one lists 
 | [effect](./effect/SKILL.md) | Effect v4 conventions for services, errors, runners, resources, and tests. |
 | [effect-boundary-validation](./effect-boundary-validation/SKILL.md) | Decode untrusted input once at ingress with Effect Schema. |
 | [effect-seam-migration](./effect-seam-migration/SKILL.md) | Extract domain logic into Effect packages before moving it to another runtime. |
-| [svelte-ui-delivery](./svelte-ui-delivery/SKILL.md) | Build and verify Svelte 5 UI changes with rendered evidence. |
+| [svelte-ui-delivery](./svelte-ui-delivery/SKILL.md) | Apply Svelte 5, SvelteKit, Superforms, and shadcn-svelte conventions on top of `ui-delivery`. |
 | [svelte-shadcn](./svelte-shadcn/SKILL.md) | Write and customize shadcn-svelte components: Bits UI, tailwind-variants, and Tailwind v4 tokens. |
 | [reg-suit](./reg-suit/SKILL.md) | Diagnose failing reg-suit visual regression checks, missing baselines, deleted-story alerts, and flaky captures. |
 | [alchemy-infra](./alchemy-infra/SKILL.md) | Change, deploy, and debug Alchemy v2 stacks and Infisical secrets. |
