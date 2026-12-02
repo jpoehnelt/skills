@@ -19,7 +19,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 - Inspect the existing surface: a supplied screenshot, a focused story, or the running app. State the user's task, how often they do it, and the friction the change removes.
 - Choose the smallest presentation that serves the task. Prefer contextual help over persistent copy in navigation; keep instructions needed to complete an action visible. Do not add decorative eyebrow badges, status pills, hero glows, background grids, card-in-card wrappers, or unrequested filter bars.
 - For landing pages, read the UI chrome rules in `comms-unslop` before choosing the hero and section layout. Use project content to decide which sections the page needs. Inspect shared hero components for default badges or copy before reusing them.
-- Preserve hierarchy, density, and scan order at phone and laptop widths with realistic content. Contextual help must work by pointer, keyboard, and touch without triggering adjacent actions or moving focus.
+- Preserve hierarchy, density, and scan order at phone and laptop widths with realistic content. Size inline micro-visualizations (sparklines, mini-grids, status glyphs) to match their adjacent text line height, and omit empty caption or legend spacers when unused. Contextual help must work by pointer, keyboard, and touch without triggering adjacent actions or moving focus.
 - A persistent notice or banner needs a defined audience, observable rendering condition, supported user action, and either a permanent invariant or a named owner and removal condition.
 
 ## Build
