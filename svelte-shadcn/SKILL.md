@@ -5,7 +5,7 @@ description: Add, write, customize, or review shadcn-svelte components built on 
 
 # shadcn-svelte components
 
-shadcn-svelte copies component source into the repo: Svelte 5 runes, Bits UI for behavior and accessibility, `tailwind-variants` for variants, and `cn()` (`clsx` plus `tailwind-merge`) for classes. The copied files are the repo's code, not a dependency. This skill covers how to write them; `svelte-ui-delivery` covers the change workflow, stories, and rendered evidence.
+shadcn-svelte copies component source into the repo: Svelte 5 runes, Bits UI for behavior and accessibility, `tailwind-variants` for variants, and `cn()` (`clsx` plus `tailwind-merge`) for classes. The copied files are the repo's code, not a dependency. This skill covers how to write them; `ui-delivery` and `svelte-ui-delivery` cover the change workflow, UX research, stories, and rendered evidence.
 
 Repo facts (from AGENTS.md or the app's AGENTS.md): where generated and shared primitives live and the `components.json` aliases, the token file and how tokens are stored and mapped to utilities, the dark-mode selector, radius rules, which tokens are public API, the token or theme lint command, how a shared package exports primitives, and the check, test, and Storybook commands. Where these differ from the shadcn-svelte defaults below, the repo facts win.
 
@@ -57,4 +57,4 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where generated and shared p
 - Variants changed in `tv()`, not at call sites.
 - Bits UI behavior and accessibility left intact; controls are labeled.
 - A generic primitive lives in the shared package with its own subpath export; an app-specific one stays in the app.
-- The repo's check, token lint, and stories pass; `svelte-ui-delivery` covers the rendered evidence.
+- The repo's check, token lint, and stories pass; `ui-delivery` covers the rendered evidence.

@@ -174,7 +174,9 @@ async function main() {
 
   section(
     `Components matching: ${keywords.join(' ')}`,
-    files.filter((f) => /\/components\/.*\.svelte$/.test(f) && matchesKeyword(f)).slice(0, 80),
+    files
+      .filter((f) => /\/components\/.*\.(svelte|tsx|jsx|vue|astro)$/.test(f) && matchesKeyword(f))
+      .slice(0, 80),
   );
 
   const primitiveFolders = [
@@ -190,7 +192,7 @@ async function main() {
 
   section(
     'Routes matching',
-    files.filter((f) => /\/routes\//.test(f) && matchesKeyword(f)).slice(0, 60),
+    files.filter((f) => /\/(routes|pages|app)\//.test(f) && matchesKeyword(f)).slice(0, 60),
   );
 
   const kwFlags = keywords.flatMap((k) => ['-e', k]);
@@ -198,7 +200,7 @@ async function main() {
     '-li',
     '-F',
     '--glob',
-    '*.{svelte,ts,tsx,mts,cts,js,jsx,mjs,cjs}',
+    '*.{svelte,ts,tsx,mts,cts,js,jsx,mjs,cjs,vue,astro}',
     ...kwFlags,
     '--',
     ...safeRoots,
@@ -211,7 +213,7 @@ async function main() {
   section(
     'Stories and tests matching',
     files
-      .filter((f) => /\.(stories|story|test|spec)\.([cm]?[jt]sx?|svelte)$/.test(f) && matchesKeyword(f))
+      .filter((f) => /\.(stories|story|test|spec)\.([cm]?[jt]sx?|svelte|vue)$/.test(f) && matchesKeyword(f))
       .slice(0, 60),
   );
 
@@ -238,7 +240,13 @@ async function main() {
 
   section(
     'Storybook and component config',
-    files.filter((f) => /(^|\/)(\.storybook\/main\.[jt]s|components\.json|svelte\.config\.js)$/.test(f)).slice(0, 20),
+    files
+      .filter((f) =>
+        /(^|\/)(\.storybook\/main\.[cm]?[jt]s|components\.json|(svelte|next|vite|astro|nuxt)\.config\.[cm]?[jt]s)$/.test(
+          f,
+        ),
+      )
+      .slice(0, 20),
   );
 }
 
