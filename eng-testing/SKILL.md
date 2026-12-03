@@ -37,6 +37,7 @@ Repo facts (from AGENTS.md): the test policy (when a test is required, allowed, 
 ## Make it deterministic
 
 - Provide dependencies as in-memory fakes that behave like the real ones, not hand-built mocks of client calls.
+- Feed consumer tests from the real in-repo producer or exercise the integration boundary instead of hand-crafted synthetic fixtures that silently drift from production payloads.
 - Control time and randomness through an injected clock and random source, not by stubbing globals. Enforce this with the repo's lint rule banning ambient `Date.now()`, `new Date()`, and `crypto.randomUUID()` in tests.
 - Test failure paths, retries, cancellation, and cleanup where their behavior is uncertain; do not test the framework's own behavior.
 

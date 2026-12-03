@@ -28,6 +28,7 @@ Checkpoint format: **Goal** (one observable sentence), **Placement** (owning pac
 - **A port keeps the old semantics.** When moving a read or write to a new store, runtime, or tool, match implicit behavior: overwrite rules, idempotent retries, emitted events, ordering, and authorization.
 - **Every identity field has a reader that branches on it.** For each version, schema version, fingerprint, hash, generation, or cache-key part, name the code that compares it and branches when it differs. Delete fields no reader compares.
 - **Narrowed populations compare like with like.** Every ratio, coverage, or diff check between two stores must apply the same predicate on both sides. Cite consuming code before stating user impact.
+- **Filter before limiting.** Push filter and exclusion predicates into the query or store layer rather than overfetching by a fixed `limit + N` and dropping rows afterward. Consume pagination cursors (`next_cursor`) or record an explicit bound.
 - **Degraded inputs never feed durable baselines or diffs.** When a fail-open read degrades an input or switches to a fallback formula, carry a `degraded` flag in the result so durable writers skip persisting and diff or trend comparators suppress movement instead of fabricating deltas. Check write-once dedupe keys and commit success before running expensive population reads.
 - **Migrate callers, then delete legacy APIs.** Move callers and delete the old API in the same change. Keep a compatibility layer only with a nearby `TODO` naming the legacy behavior, replacement, and verifiable removal condition.
 - **Boundary discipline.** Validate untrusted data once at ingress with a schema library (Effect repos: `effect-boundary-validation`). Keep business logic pure and framework shells thin. Do not leak transport or storage types through public surfaces.
@@ -44,5 +45,5 @@ Checkpoint format: **Goal** (one observable sentence), **Placement** (owning pac
 - The change fixes the cause, proves behavior on the real artifact, and removes or simplifies rather than only adding.
 - Nothing was deleted as unused that an open stacked branch calls or the issue scope requires.
 - A port matches old implicit behavior; identity or version fields name the reader that branches on them.
-- Checks comparing two stores filter both sides identically; degraded fail-open reads never persist baselines or emit diffs, write-once dedupe checks precede expensive reads, and no old path remains beside the new one.
+- Checks comparing two stores filter both sides identically; queries filter before limiting; degraded fail-open reads never persist baselines or emit diffs, write-once dedupe checks precede expensive reads, and no old path remains beside the new one.
 - Validation sits at the boundary, types forbid bad states, steps are idempotent, and repeated lessons became structure.
