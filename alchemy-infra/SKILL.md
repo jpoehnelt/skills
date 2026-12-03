@@ -23,8 +23,9 @@ Repo facts (from AGENTS.md): each stack's program file, stage names and which st
 2. Keep test and smoke configurations (Miniflare bindings, smoke stacks, local env files) in step: bindings, Durable Object classes, test secrets.
 3. Durable Objects: keep binding and class names stable. Renaming or moving a class needs an explicit transfer or migration, never a silently new name. A namespace that still exists may need an inert export until its removal condition is met.
 4. Database migrations: add a new numbered file; never edit or remove an applied one.
-5. Run the package's type check (it type-checks the Alchemy program), then the plan for the changed stack. Read the plan diff for binding, Durable Object, KV, and domain changes before merge.
-6. Behavior check: run the changed stack locally (`alchemy dev` or the repo's local stack command), confirm containers are healthy (`docker ps`) for Docker stacks, and run the repo's smoke tests for the affected surface.
+5. Containers and custom providers: pass immutable `@sha256:` image digests rather than mutable tags so forced rebuilds trigger updates, chain migration resources after database user/password outputs and before the app service, hash full normalized env values (not just keys) in state digests without storing plaintext secrets, and let explicit env config override auto-provisioned defaults.
+6. Run the package's type check (it type-checks the Alchemy program), then the plan for the changed stack. Read the plan diff for binding, Durable Object, KV, and domain changes before merge.
+7. Behavior check: run the changed stack locally (`alchemy dev` or the repo's local stack command), confirm containers are healthy (`docker ps`) for Docker stacks, and run the repo's smoke tests for the affected surface.
 
 ## Secrets and public config
 
