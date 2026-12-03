@@ -37,7 +37,7 @@ Synthesize the findings yourself, or use one synthesizer subagent on the stronge
 
 Find where each lesson belongs. Run `ls .agents/skills`, check `skills-lock.json` or `.agents/skills.json`, and read `AGENTS.md`. Follow any placement rule `AGENTS.md` states.
 
-- **Upstream-managed vendored skills:** Check `skills-lock.json` or `.agents/skills.json` before editing any `.agents/skills/<name>/SKILL.md`. Never edit an upstream-managed vendored copy locally. Route the edit to the upstream skills repo (or Backlog naming that upstream repo) so `skills-sync` propagates it everywhere.
+- **Upstream-managed vendored skills:** Check `skills-lock.json` or `.agents/skills.json` before editing any `.agents/skills/<name>/SKILL.md`. Never edit an upstream-managed vendored copy locally. Route the edit to the upstream skills repo (or Backlog naming that upstream repo) so `skills-sync` propagates it everywhere. When syncing vendored skills from upstream, diff removed repo-specific lines against `AGENTS.md` before committing so durable repo invariants are not dropped.
 - **Repo-local skill edit:** Edit that local `.agents/skills/<name>/SKILL.md`, usually its review checklist. Keep it within 100 lines, cutting text to make room.
 - **Avoid bloating `AGENTS.md`:** Never append to `AGENTS.md` when it is near the repo's size budget (harnesses silently truncate large instruction files). Prefer an `sgpack` rule, lint check, or domain skill over adding prose to `AGENTS.md`.
 - **Enforceable rules:** Move any rule a lint, `sgpack` rule, script, or type could enforce to Backlog naming the target enforcer (`agents-correct`). If it protects a shared stack used across repos, target the shared rule pack or org workflow repo instead of a repo-local script.

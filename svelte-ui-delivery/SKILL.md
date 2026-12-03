@@ -22,14 +22,17 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 - **Tokens and Tailwind v4:** read semantic token utilities (`bg-background`, `text-muted-foreground`, `var(--...)`). Never pair a light-mode ink token on a dark subtle surface (such as `bg-destructive-subtle`), and never rely on `dark:` utilities with raw colors.
 - **Container queries:** use `@container` with `@sm:` and `@lg:` variants inside sidebars and split panes.
 - **Bits UI bindings:** forward `$bindable` values and keep controlled state behind a thunk in Bits UI wrappers (`svelte-shadcn`).
+- **Derived state over sync effects:** clamp indices and compute dependent view state with `$derived`, not `$effect` plus `untrack`, which leaves the first render inconsistent.
+- **Keyboard shortcuts and Bits UI:** exclude ARIA `combobox`, `listbox`, and `menu` roles from global keydown handlers (Bits UI triggers render `<button>`, not `<select>`).
 - **HTML escaping:** never pass untrusted data to `{@html}`.
 
 ## Forms with Superforms
 
 - With Superforms and Effect Schema, validate on the server with `superValidate(effect(schema))` (adapter from `sveltekit-superforms/adapters`) and return `fail(400, { form })` on errors.
 - Validate on the client with `superForm(data.form, { validators: effectClient(schema) })`.
+- Preserve progressive enhancement: keep form controls usable and render server `form.error` on initial load before hydration or without JavaScript.
 
 ## Verify
 
 - Every check in `ui-delivery` passes.
-- Svelte 5 runes only (no legacy syntax), no component-level `fetch`, no untrusted `{@html}`, and Bits UI controlled state stays behind a thunk.
+- Svelte 5 runes only (no legacy syntax), no component-level `fetch`, no untrusted `{@html}`, Bits UI controlled state stays behind a thunk, global shortcuts exclude ARIA menu/listbox/combobox roles, and forms remain usable with `form.error` rendered before hydration.
