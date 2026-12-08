@@ -16,7 +16,7 @@ A boundary is where a Promise or process exit is the contract: an HTTP or route 
 - Run programs only at boundaries, through the repo's runner and one `ManagedRuntime` per process (`NodeRuntime.runMain` for Node entrypoints). No `Effect.runPromise`/`runSync`/`runFork` in domain code outside tests.
 - No `fooEffect` twin, no Promise wrapper lifted back with `Effect.promise`, no runner's Promise re-entered as an Effect.
 - Browser code may import pure modules (`Schema`, `Option`, `Data`, `Result`) but never runs a program that needs services.
-- Deep imports (`import * as Effect from "effect/Effect"`) unless the repo says otherwise. Keep every package on the same exact Effect version; bump it in its own change.
+- Deep imports (`import * as Effect from "effect/Effect"`) unless the repo says otherwise. Keep every package on the same exact Effect version; bump it in its own change. For service-free generic schema parameters use `Schema.Decoder<A>` (not `Schema.Schema<A>`, whose `DecodingServices` defaults to `unknown`), instantiate empty `Data.TaggedError` classes with zero arguments (`new EmptyError()`), and set `"types": ["node"]` explicitly in new TypeScript 7 packages.
 
 ## Errors
 
