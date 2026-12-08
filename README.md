@@ -107,6 +107,7 @@ These skills hold no project-specific commands, paths, or names. Each one lists 
 | [cloudflare-gradual-release](./cloudflare-gradual-release/SKILL.md) | Run, observe, and recover gradual Cloudflare Workers rollouts with probes, Workers Logs, and Alchemy reconciliation. |
 | [cloudflare-edge-hardening](./cloudflare-edge-hardening/SKILL.md) | Harden Cloudflare Workers, WAF/BIC rules, security headers, CSP, CSRF, capped bodies, SSRF egress, and telemetry scrubbing. |
 | [drizzle-postgres](./drizzle-postgres/SKILL.md) | Change, generate, push, and verify PostgreSQL schemas managed with Drizzle ORM. |
+| [jj](./jj/SKILL.md) | Work safely with Jujutsu (`jj`) in colocated Git repos, parallel workspaces, megamerges, and GitHub PRs. |
 | [nix-darwin](./nix-darwin/SKILL.md) | Manage macOS defaults, Homebrew casks, Lix or Nix settings, and Home Manager with a nix-darwin flake. |
 | [sentry-bugfix](./sentry-bugfix/SKILL.md) | Triage Sentry errors for an environment and deliver a fix PR. |
 | [sentry-perf](./sentry-perf/SKILL.md) | Find and fix performance regressions from Sentry spans and web vitals. |

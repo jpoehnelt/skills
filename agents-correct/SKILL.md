@@ -26,7 +26,7 @@ The ladder, in order: architecture, types, lint, tests, docs.
 
 ## Escalate across repos
 
-Check scope before placing a fix locally. If a mistake class comes from a shared framework, CI workflow, PR loop, or security boundary, or has appeared in 2 or more repos, promote the fix to the shared layer (shared rule pack, shared runtime or UI package, reusable org workflow, GitHub App gate, or upstream skills repo) instead of patching one repo's local config or `AGENTS.md`.
+Check scope before placing a fix locally. If a mistake class comes from a shared framework, CI workflow, PR loop, or security boundary, or has appeared in 2 or more repos, promote the fix to the shared layer (shared rule pack, shared runtime or UI package, reusable org workflow, GitHub App gate, or upstream skills repo) instead of patching one repo's local config or `AGENTS.md`. Conversely, when a guardrail only applies to one repo's workflow (such as repo-specific agent hooks), keep it in repo-local harness configs (`.agents/hooks.json`, `.claude/settings.json`, `.codex/hooks.json`, `.githooks/`) instead of mutating global dotfiles.
 
 When you promote a rule to a shared pack, delete the duplicate repo-local rule and prose in the same change or follow-up PR.
 
