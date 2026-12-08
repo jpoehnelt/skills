@@ -13,6 +13,7 @@ Repo facts (from AGENTS.md): the test policy (when a test is required, allowed, 
 
 - Write a test where a branch's behavior is uncertain or a past bug could return. Before writing it, ask whether the code can be split until the branch is obvious, or flagged for manual review in the PR. Prefer either when the repo's policy discourages tests.
 - Skip tests that restate the implementation, check that something exists, cover a state the type system already forbids, or mostly exercise mocks.
+- Skip unit tests for internal hooks, repo-local agent tooling, and small helper scripts; verify them directly with a CLI smoke check and fix them if they break.
 - For a bug fix with a cheap regression path, follow `eng-tdd`.
 
 ## Where it lives

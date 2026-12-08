@@ -26,7 +26,8 @@
       "gh-ci-triage",
       "gh-issue-burndown",
       "gh-pr-commit-review",
-      "gh-pr-feedback-loop"
+      "gh-pr-feedback-loop",
+      "jj"
     ],
     "effect": [
       "effect",
