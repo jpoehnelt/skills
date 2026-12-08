@@ -20,6 +20,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 
 - Inspect the existing surface: a supplied screenshot, a focused story, or the running app. State the user's task, how often they do it, and the friction the change removes.
 - Choose the smallest presentation that serves the task. Prefer contextual help over persistent copy in navigation, and keep instructions needed to complete an action visible. Do not add decorative eyebrow badges, status pills, hero glows, background grids, card-in-card wrappers, or unrequested filter bars.
+- On documentation and guide pages, bound visual density: show one worked example at a time (or collapsible disclosures) with distinct tab labels, collapse code snippets past ~25 lines while keeping full-file copy, switch tab bars with more than 5 items to a native `<select>`, and avoid repeating the same catalog multiple times on one index page.
 - For landing pages, read the UI chrome rules in `comms-unslop` before choosing the hero and section layout. Use project content to decide which sections the page needs. Inspect shared hero components for default badges or copy before reusing them.
 - Preserve hierarchy, density, and scan order at phone and laptop widths with realistic content. Size inline micro-visualizations (sparklines, mini-grids, status glyphs) to match their adjacent text line height, and omit empty caption or legend spacers when unused. Contextual help must work by pointer, keyboard, and touch without triggering adjacent actions or moving focus.
 - A persistent notice or banner needs a defined audience, observable rendering condition, supported user action, and either a permanent invariant or a named owner and removal condition.
@@ -46,7 +47,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 
 - For an isolated component change, a focused Storybook story is enough. Run the app when routing, loaders, persistence, or cross-component interaction need verification.
 - Start the dev server with a dynamic port (`--port 0` when supported) and poll its health endpoint until HTTP 200 before navigating in a browser.
-- Verify `scrollWidth <= clientWidth` at **360px** and **1280px** with long realistic data (64-character identifiers, wide tables, editor toolbars), in both light and dark modes, by keyboard only, and with reduced motion on.
+- Verify `scrollWidth <= clientWidth` at **360px** and **1280px** with long realistic data (64-character identifiers, wide tables, editor toolbars), in both light and dark modes, by keyboard only, and with reduced motion on. When a page uses scroll-spy navigation, verify the active highlight resets at `y=0` after scrolling down and returning to the top.
 - When form actions appear after an edit, verify that the focused field stays in place and that related buttons wrap together in narrow containers.
 - For landing pages, review the first viewport and full page at both widths against the UI chrome rules in `comms-unslop`. Check the rendered output of shared components for labels the page itself may never declare.
 - Capture and embed screenshots for the PR (never ask the user to open `localhost`). Use `ui-audit-loop` for full multi-route visual audits. After a cross-cutting CSS or layout pass, re-capture every referenced screenshot target so no stale images remain.

@@ -11,7 +11,7 @@ Apply the items that fit. Each is a habit, not a ceremony. Repo-specific rules (
 
 Stop and write a 5 to 10 line scope checkpoint before implementing whenever the planned change would:
 
-1. **Add public surface area:** a new MCP tool, CLI subcommand, HTTP endpoint, or workspace package. Check first whether an existing tool, flag, or check kind covers it.
+1. **Add public surface area:** a new MCP tool, CLI subcommand, HTTP endpoint, or workspace package. Check first whether an existing tool, flag, or check kind covers it, and for stateless API MCP tools prefer a hosted remote Streamable HTTP endpoint over a local stdio wrapper package.
 2. **Add unrequested defensive UX or guards:** confirmation dialogs, version-sequence guards, feature flags, or fallback abstractions for hypothetical callers.
 3. **Add or upgrade a dependency** during a `fix:` or small chore PR.
 4. **Exceed single-PR focus:** estimated diff over 500 non-generated lines, more than one unrelated issue, 3 or more top-level packages, or a mid-PR expansion from a targeted fix into a redesign or refactor. Split follow-ups into separate issues and avoid stacking PRs deeper than 2.
