@@ -55,6 +55,7 @@
       "eng-data-backward-compat"
     ],
     "web-content": [
+      "comms-justin-voice",
       "comms-promo-video",
       "comms-slides",
       "seo-coach",
