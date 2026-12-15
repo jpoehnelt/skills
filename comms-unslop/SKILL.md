@@ -64,11 +64,11 @@ Run the repo's automated prose, brand-term, and frontmatter checks first so mech
 
 ## Structure and AI detectors
 
-- **Unslop is not an AI-detector bypass.** Word and punctuation cleanup improves readability, yet neural detectors such as Pangram still classify LLM-written text near 100% AI because they read token-distribution smoothness and discourse cadence, not banned words.
+- **Unslop is not an AI-detector bypass.** Word and punctuation cleanup improves readability, yet neural detectors such as Pangram still classify editorial LLM-written prose near 100% AI because they read token-distribution smoothness and discourse cadence, not banned words.
 - **Skip humanizer tricks.** Staccato fragments, self-answered rhetorical questions, forced casualness, and synthetic bulleting hurt clarity and raise detector humanizer scores without lowering AI classification.
-- **Break structural templates.** Split stacked participial tails (`", finding..."`, `", leaving..."`), vary repeated date or scope openers, drop symmetrical one-sentence example parades, and let compact tables or figure captions carry numbers instead of narrating every row.
-- **Start from a human draft when voice matters.** For essays or opinion pieces, start from the author's own draft, outline, or dictated notes and edit lightly instead of regenerating whole paragraphs.
-- **Use detectors as diagnostics, not proof.** When a detector MCP such as Pangram is connected with segment output enabled, inspect flagged passages to locate templated framing and advisory closers; never present a detector score as proof of authorship. See [AI detectors guide](./references/ai-detectors.md).
+- **Replace editorial glue with primary artifacts.** When drafting empirical or research notes, let literal URLs, exact paths, real domain examples, verbatim quotes, compact tables, and plain literal captions carry the piece; avoid date-first sentence openers (`"On <date>, I..."`), gerund subjects (`"Checking X found..."`), synonym cycling across examples, and advisory wrap-ups, and use plain repeated `"I checked..."` / `"X had..."` sentences.
+- **Start from a human draft when voice matters.** For narrative essays or opinion pieces, start from the author's own draft, outline, or dictated notes and edit lightly instead of regenerating whole paragraphs.
+- **Use detectors as diagnostics, not proof.** When a detector MCP such as Pangram is connected with segment output enabled, inspect flagged passages to locate templated framing and commentary; never present a detector score as proof of authorship. See [AI detectors guide](./references/ai-detectors.md).
 
 ## UI chrome
 
