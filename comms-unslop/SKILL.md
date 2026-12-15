@@ -62,6 +62,14 @@ Run the repo's automated prose, brand-term, and frontmatter checks first so mech
 - **Mannered prose.** Aphorisms, rhetorical fragments, personified code, figurative verbs. Say the literal thing.
 - **Over-compression.** Dropped articles, verbless fragments, arrows, and abbreviations make the reader decode. Write whole sentences.
 
+## Structure and AI detectors
+
+- **Unslop is not an AI-detector bypass.** Word and punctuation cleanup improves readability, yet neural detectors such as Pangram still classify LLM-written text near 100% AI because they read token-distribution smoothness and discourse cadence, not banned words.
+- **Skip humanizer tricks.** Staccato fragments, self-answered rhetorical questions, forced casualness, and synthetic bulleting hurt clarity and raise detector humanizer scores without lowering AI classification.
+- **Break structural templates.** Split stacked participial tails (`", finding..."`, `", leaving..."`), vary repeated date or scope openers, drop symmetrical one-sentence example parades, and let compact tables or figure captions carry numbers instead of narrating every row.
+- **Start from a human draft when voice matters.** For essays or opinion pieces, start from the author's own draft, outline, or dictated notes and edit lightly instead of regenerating whole paragraphs.
+- **Use detectors as diagnostics, not proof.** When a detector MCP such as Pangram is connected with segment output enabled, inspect flagged passages to locate templated framing and advisory closers; never present a detector score as proof of authorship. See [AI detectors guide](./references/ai-detectors.md).
+
 ## UI chrome
 
 For landing pages, apply these rules before choosing a layout and again when reviewing the rendered page.
@@ -80,6 +88,7 @@ For landing pages, apply these rules before choosing a layout and again when rev
 - Automated prose, brand-term, and frontmatter checks pass with zero banned legacy terms.
 - Dates, metrics, emails, and pricing claims match code or typed constants.
 - No em dashes, emojis, curly quotes, title case headings, or words from the AI vocabulary or metaphor noun lists remain.
+- Paragraphs have no stacked participial tails, repeated scope openers, humanizer gimmicks, or prose repeating table values.
 - Every sentence states a fact, instruction, or number. UI surfaces have no decorative pills, glows, grids, or unrequested filter bars.
 - On a rendered landing page, check the first viewport at phone and desktop widths. Each label above the hero headline was requested or shown in the accepted design. Each proof claim has a source.
 - Meaning, technical accuracy, and the author's stated uncertainty are unchanged.
