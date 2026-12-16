@@ -37,3 +37,8 @@ Repo facts (from AGENTS.md): author notes, datasets, scripts, links, or prior dr
 2. Never invent first-person anecdotes, fake test runs, fake mistakes, or unverified metrics to make prose feel human. If lived context is missing, ask the author or write strictly from observed facts.
 3. Draft or revise using the structures in [references/voice-examples.md](./references/voice-examples.md).
 4. Pair with `comms-unslop` for mechanical cleanup and `comms-technical-writing` for claim precision.
+
+## Verification and voice-dump workflow
+
+- **Voice-dump first, minimal copyedit second.** When drafting new prose from spoken notes or a rough first pass, preserve the author's exact sentence order, lexical choices, and uneven cadence. Remove transcription fillers, fix spelling and typos, and repair capitalization or punctuation without paraphrasing sentences into generic assistant prose.
+- **Check voice before finishing.** If `voice-mcp` is available in the environment, score drafts via `voice-mcp score --sort-lowest <path>` (or MCP tools `voice_score` and `voice_verify`) to catch AI-drifted chunks (`< 0.70`) before committing. Flag low-scoring chunks to the author or restore original phrasing rather than padding punctuation counts.
