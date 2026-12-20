@@ -39,8 +39,7 @@ Say which models were not saved. Skip this for background documentation
 saves. Copy each returned link exactly as the tool returned it, and say so when
 the tool returns no link. Without a connection or sign-in, give an XState v6
 config (JSON or TypeScript) the user can import into Stately, and say how to
-sign in (in Claude Code, run `/mcp` and authenticate `stately`; in Codex, run
-`codex mcp login stately`). Mermaid appears only in comments posted to a pull
+sign in (in Codex, run `codex mcp login stately`). Mermaid appears only in comments posted to a pull
 request, next to the Stately link, because reviewers may lack project access
 and GitHub renders Mermaid inline.
 
@@ -100,7 +99,7 @@ Read the relevant source, contracts, and tests first. Then:
    `visualize_machine` with the same input only when the user asks to see
    the diagram. Resolve errors and source mismatches before saving. Show the
    returned flow outline and link as returned. The hosted connection needs
-   sign-in (in Claude Code, run `/mcp` and authenticate `stately`). Viewing a
+   sign-in (in Codex, run `codex mcp login stately`). Viewing a
    saved model also requires sign-in and access to its project.
    Saving does not open the editor. For an explicit request to see saved models,
    call `open_stately_editor` afterward with their returned IDs. Background

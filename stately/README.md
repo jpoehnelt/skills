@@ -12,22 +12,13 @@ contains the detailed upstream instructions. The bundled checker lives in
 ## Install
 
 Install the skill with [skills](https://github.com/vercel-labs/skills), which
-works with Claude Code, Codex, Cursor, OpenCode, and other coding agents:
+works with Codex, Cursor, OpenCode, and other coding agents:
 
 ```bash
 npx skills add jpoehnelt/skills --skill stately
 ```
 
-In Claude Code, you can also install it as a plugin. The plugin includes the
-`stately`, `xstate-v5`, and `xstate-v6` skills and connects the Stately MCP
-server:
-
-```text
-/plugin marketplace add statelyai/skills
-/plugin install stately@stately
-```
-
-In Codex, install the same plugin from the command line, then sign in to the
+In Codex, install the plugin from the command line, then sign in to the
 Stately MCP server:
 
 ```bash
@@ -39,10 +30,8 @@ codex mcp login stately
 `npx skills add` installs the skill files only. To connect the MCP server in an
 agent installed that way, see [MCP](https://stately.ai/docs/packages/mcp).
 
-To update the plugin in Claude Code, run `/plugin marketplace update stately`,
-then `/plugin update stately@stately`. To update it in Codex, run
-`codex plugin marketplace upgrade stately`, then
-`codex plugin add stately@stately`.
+To update the plugin in Codex, run `codex plugin marketplace upgrade stately`,
+then `codex plugin add stately@stately`.
 
 For a manual first install, run this command from the root of a
 `jpoehnelt/skills` checkout. Back up local edits before updating an existing
@@ -57,15 +46,14 @@ test -f stately/SKILL.md &&
 
 To save and open models in Stately, connect the agent to the MCP server at
 `https://mcp.stately.ai/mcp` and sign in. See
-[MCP](https://stately.ai/docs/packages/mcp) for each agent's setup. In Claude
-Code, run `/mcp` and sign in to `stately`. In Codex, run
-`codex mcp login stately`.
+[MCP](https://stately.ai/docs/packages/mcp) for each agent's setup. In Codex,
+run `codex mcp login stately`.
 
 ## Use
 
 Mention Stately in a request to use the skill, as in the examples below. You
-can also invoke it with `/stately:stately` in Claude Code (or `/stately` where
-the host exposes the short name) or `$stately` in Codex.
+can also invoke it with `/stately` where the host exposes the short name or
+`$stately` in Codex.
 Finding, reviewing, and checking need no XState, no Stately account, and no MCP
 connection, and they never edit your code. With a connection, each diagram
 comes with a link to view it in Stately. Links to unsaved diagrams from

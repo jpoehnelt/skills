@@ -7,7 +7,7 @@ description: Multi-reviewer critique of a diff, run as parallel read-only subage
 
 Spawn several reviewers in parallel, each with a distinct angle, to critique a change. Synthesize their findings into one verdict. Never auto-apply changes.
 
-Repo facts: the rules in the repo's `AGENTS.md` (or `CLAUDE.md`) and the skills it routes changes to.
+Repo facts: the rules in the repo's `AGENTS.md` and the skills it routes changes to.
 
 ## 1. Scope
 
@@ -35,7 +35,7 @@ State the intent in one paragraph, drawn from the user's message, commit message
 
 ## 3. Spawn reviewers
 
-When the user invoked this skill by name or otherwise authorized delegation, spawn one subagent per angle, all in a single turn so they run concurrently, using a smaller, faster model for each. Otherwise, or if the repo's rules limit delegation, run the angles yourself in sequence in the main thread. (Claude Code: the Agent tool; Codex: its subagent/collaboration tool.) If the client caps concurrent subagents, run the angles in batches within that cap; if it cannot spawn subagents, run them sequentially in the main thread. Reviewers are read-only: tell them not to edit files.
+When the user invoked this skill by name or otherwise authorized delegation, spawn one subagent per angle, all in a single turn so they run concurrently, using a smaller, faster model for each. Otherwise, or if the repo's rules limit delegation, run the angles yourself in sequence in the main thread. (Codex: its subagent/collaboration tool.) If the client caps concurrent subagents, run the angles in batches within that cap; if it cannot spawn subagents, run them sequentially in the main thread. Reviewers are read-only: tell them not to edit files.
 
 | Reviewer | Angle |
 | -------- | ----- |

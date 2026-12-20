@@ -9,7 +9,7 @@ Find what a change breaks somewhere else, before it ships. `comms-how` explains 
 
 Listing callers is not the job, because grep does that in a second. The job is the breakage grep will not show.
 
-Repo facts (from AGENTS.md or CLAUDE.md): cross-package or cross-service contracts, generated outputs and their consumers, and the task runner's affected-package query.
+Repo facts (from AGENTS.md): cross-package or cross-service contracts, generated outputs and their consumers, and the task runner's affected-package query.
 
 ## Do not trust your own writeup
 

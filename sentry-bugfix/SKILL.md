@@ -5,7 +5,7 @@ description: Triage Sentry errors for one environment, trace a finding to curren
 
 # Sentry-driven bug fixing
 
-Repo facts (read from AGENTS.md or CLAUDE.md; verify in Sentry before use): Sentry organization and region, project slugs per app or runtime, environment names and the hosts they serve, where Sentry is initialized, which logger mirrors logs into Sentry, redacted fields, and the repo's check and PR commands.
+Repo facts (read from AGENTS.md; verify in Sentry before use): Sentry organization and region, project slugs per app or runtime, environment names and the hosts they serve, where Sentry is initialized, which logger mirrors logs into Sentry, redacted fields, and the repo's check and PR commands.
 
 Discover the callable Sentry tools first (typically issue search, event search over `errors`/`logs`/`spans`, and a resource fetch for issues and traces). Never reuse another repository's coordinates.
 

@@ -7,7 +7,7 @@ description: Run and finish codebase migrations with ast-grep rules, ignore list
 
 Coding agents stop when their check script passes, even when 5% to 25% of old code remains. Unmigrated files still compile and pass tests. An unfinished migration leaves two ways to do everything, and later agents copy the old one. Pair `ast-grep` rules that force completion with a throwaway skill that prevents shortcuts.
 
-Repo facts (from AGENTS.md or CLAUDE.md): where `ast-grep` config and rules live, the check, typecheck, and test commands, shared foundation packages, the permanent skill, and CI checks.
+Repo facts (from AGENTS.md): where `ast-grep` config and rules live, the check, typecheck, and test commands, shared foundation packages, the permanent skill, and CI checks.
 
 ## 1. Pick one pattern and ban the old one
 

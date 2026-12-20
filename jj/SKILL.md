@@ -7,7 +7,7 @@ description: Work safely with Jujutsu (jj) in colocated Git repos, parallel mult
 
 Use `jj` for every repository mutation when `.jj/` is present. Read-only `git` commands (`status`, `rev-parse`, `log`, `diff`, `show`, `ls-files`) are safe, while mutating `git` commands (`commit`, `checkout`, `switch`, `rebase`, `reset`, `push`, `pull`, `merge`, `stash`, `add`, `cherry-pick`) fight `jj`'s working-copy snapshot and detached `HEAD`.
 
-Repo facts (from AGENTS.md or CLAUDE.md): the default remote trunk bookmark (such as `main@origin`), the workspace pool naming and build-daemon shutdown command (such as `bazelisk shutdown`), the repo's test or remote-execution command, and any repo-local hook paths.
+Repo facts (from AGENTS.md): the default remote trunk bookmark (such as `main@origin`), the workspace pool naming and build-daemon shutdown command (such as `bazelisk shutdown`), the repo's test or remote-execution command, and any repo-local hook paths.
 
 ## Core loop
 
@@ -83,7 +83,7 @@ jj op restore <op-id>
 ## Repo guardrails
 
 - Ignore `/.jj/`, build symlinks, and agent scratch folders in `.gitignore`, and cap `snapshot.max-new-file-size` in user config so large artifacts are never snapshotted.
-- When enforcing `jj` for one repo, prefer repo-local `PreToolUse` hooks (`.agents/hooks.json`, `.claude/settings.json`, `.codex/hooks.json`) and `.githooks/pre-push` (allowing pushes whose ancestor process is `jj`) over mutating global dotfiles.
+- When enforcing `jj` for one repo, prefer repo-local `PreToolUse` hooks (`.agents/hooks.json`, `.codex/hooks.json`) and `.githooks/pre-push` (allowing pushes whose ancestor process is `jj`) over mutating global dotfiles.
 - If a `git` PATH shim is enabled, pin `git.executable-path` in `jj` config to the real `git` binary so `jj`'s own subprocesses never recurse into the shim.
 
 ## Review checklist

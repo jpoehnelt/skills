@@ -7,7 +7,7 @@ description: Explain how a subsystem works, its architecture, runtime flow, and 
 
 Answer "how does X work?" at the level of a senior engineer onboarding onto a subsystem. Build a working mental model without reading like annotated source. Use `comms-why` for motivation and history.
 
-Repo facts: the ownership, layering, and boundary rules in the repo's `AGENTS.md` (or `CLAUDE.md`).
+Repo facts: the ownership, layering, and boundary rules in the repo's `AGENTS.md`.
 
 ## 1. Assess scope
 
@@ -22,7 +22,7 @@ When in doubt, take the simple path.
 
 Split the question into 2 to 4 angles, each a distinct slice such as entry points, data model, side effects, or error paths.
 
-When delegation is authorized, spawn one read-only exploration subagent per angle, all in a single turn, using a smaller, faster model. (Claude Code: the Agent tool with the Explore type; Codex: its subagent/collaboration tool.) If the client caps concurrent subagents, run the angles in batches within that cap. Without delegation authorization, or when the client cannot spawn subagents, inspect the angles yourself in sequence.
+When delegation is authorized, spawn one read-only exploration subagent per angle, all in a single turn, using a smaller, faster model. (Codex: its subagent/collaboration tool.) If the client caps concurrent subagents, run the angles in batches within that cap. Without delegation authorization, or when the client cannot spawn subagents, inspect the angles yourself in sequence.
 
 Each brief states the angle and asks for: key files with `file:line`, the main types and functions, the control flow in order, and anything surprising. It tells the explorer to report only what it read.
 

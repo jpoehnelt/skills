@@ -31,7 +31,7 @@ Available profiles: `base`, `effect`, `svelte`, `cloudflare`, `drizzle`, `web-co
 
 ## Repo facts
 
-These skills hold no project-specific commands, paths, or names. Each one lists the repo facts it expects, such as check commands, environments, or a Sentry project, and reads them from the repo's `AGENTS.md` or `CLAUDE.md`. Add those facts to your repo when you install a skill.
+These skills hold no project-specific commands, paths, or names. Each one lists the repo facts it expects, such as check commands, environments, or a Sentry project, and reads them from the repo's `AGENTS.md`. Add those facts to your repo when you install a skill.
 
 ## Skills
 

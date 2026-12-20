@@ -7,7 +7,7 @@ description: Generate a project-local verify skill that drives the app like a us
 
 Produce `.agents/skills/verify-<surface>/SKILL.md`, a skill that launches the real app, exercises a feature the way a user would, and captures evidence. The next agent reads it cold, so it must work from the file alone. Every command in it must be real.
 
-Repo facts (from AGENTS.md, CLAUDE.md, or README.md): the local run command, ports, seed users and data, auth, the existing e2e harness, and any skill that already covers rendered UI evidence.
+Repo facts (from AGENTS.md or README.md): the local run command, ports, seed users and data, auth, the existing e2e harness, and any skill that already covers rendered UI evidence.
 
 ## 1. Interview the repo, not the user
 

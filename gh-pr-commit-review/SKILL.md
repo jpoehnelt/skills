@@ -7,7 +7,7 @@ description: Review new commits on open GitHub PRs against their actual base wit
 
 High-confidence, read-only review of net-new PR commits.
 
-Repo facts (from AGENTS.md or CLAUDE.md): engineering rules and invariants to review against, cross-package or wire contracts, generated paths that must not be hand-edited, and required PR metadata (changesets, linked issues).
+Repo facts (from AGENTS.md): engineering rules and invariants to review against, cross-package or wire contracts, generated paths that must not be hand-edited, and required PR metadata (changesets, linked issues).
 
 ## Select candidates
 

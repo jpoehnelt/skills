@@ -9,7 +9,7 @@ Mine the current conversation for durable lessons, then route each into an edit.
 
 Skip when the session was trivial or a skill the agent followed correctly already covers it. One-offs are not lessons.
 
-Repo facts (from AGENTS.md or CLAUDE.md): the skills folder and table, `skills-lock.json` or `.agents/skills.json`, where durable invariants live and the `AGENTS.md` size budget, where lint or `sgpack` rules live, upstream skills and shared rule-pack repos, and where design docs or plans belong.
+Repo facts (from AGENTS.md): the skills folder and table, `skills-lock.json` or `.agents/skills.json`, where durable invariants live and the `AGENTS.md` size budget, where lint or `sgpack` rules live, upstream skills and shared rule-pack repos, and where design docs or plans belong.
 
 ## 1. Collect evidence
 

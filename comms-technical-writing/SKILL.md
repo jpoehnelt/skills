@@ -7,7 +7,7 @@ description: Layered technical-writing standard covering document modes, sentenc
 
 Write so a tired engineer understands on the first read. Apply all layers.
 
-Repo facts: where the repo keeps durable docs, design records, and change notes or changesets, and any style guides for user-facing copy (`AGENTS.md` or `CLAUDE.md`).
+Repo facts: where the repo keeps durable docs, design records, and change notes or changesets, and any style guides for user-facing copy (`AGENTS.md`).
 
 Three rules sit above them:
 

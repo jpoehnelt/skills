@@ -7,7 +7,7 @@ description: Manage macOS system defaults, Homebrew casks, Lix or Nix daemon set
 
 Declare all macOS system settings, packages, and dotfiles in the flake instead of running imperative installers or mutating local preference files by hand.
 
-Repo facts (from `AGENTS.md` or `CLAUDE.md`): the flake directory path, the shared `nix-darwin` module path, the shared Home Manager module path, the per-host override directory, and how local secrets are stored.
+Repo facts (from `AGENTS.md`): the flake directory path, the shared `nix-darwin` module path, the shared Home Manager module path, the per-host override directory, and how local secrets are stored.
 
 ## Place each setting in the right layer
 

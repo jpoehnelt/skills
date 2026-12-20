@@ -92,7 +92,7 @@ and saves it in the local project. Preserve the original until reconciliation.
 
 ## Repository instruction
 
-Add this to the app repository's AGENTS.md or CLAUDE.md, naming the linked project:
+Add this to the app repository's AGENTS.md, naming the linked project:
 
 > Before completing a user-visible change, read and update the affected Stately
 > features, entry points and source citations. Update stories/acceptance criteria

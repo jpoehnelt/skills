@@ -5,7 +5,7 @@ description: Short checklist of engineering principles and pre-coding scope trip
 
 # Engineering change checklist
 
-Apply the items that fit. Each is a habit, not a ceremony. Repo-specific rules (test policy, compatibility-layer format, validation library, package ownership map, max recommended PR size) live in the repo's AGENTS.md or CLAUDE.md and win over this list.
+Apply the items that fit. Each is a habit, not a ceremony. Repo-specific rules (test policy, compatibility-layer format, validation library, package ownership map, max recommended PR size) live in the repo's AGENTS.md and win over this list.
 
 ## Scope tripwires (before coding)
 

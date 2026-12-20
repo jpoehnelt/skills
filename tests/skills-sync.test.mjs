@@ -49,7 +49,7 @@ describe('skills-sync', () => {
         JSON.stringify(
           {
             targetDir: '.agents/skills',
-            symlinks: ['.claude/skills'],
+            symlinks: ['.agents/linked-skills'],
             sources: {
               'jpoehnelt/skills': {
                 repo: 'jpoehnelt/skills',
@@ -79,7 +79,7 @@ describe('skills-sync', () => {
       assert.ok(lock.skills['alpha-skill'].files['scripts/helper.mjs']);
       assert.ok(lock.skills['alpha-skill'].files['references/notes.md']);
       assert.equal(lock.skills['beta-skill'], undefined);
-      assert.ok(existsSync(path.join(repoDir, '.claude', 'skills', 'alpha-skill', 'SKILL.md')));
+      assert.ok(existsSync(path.join(repoDir, '.agents', 'linked-skills', 'alpha-skill', 'SKILL.md')));
 
       const checkOk = checkSkills({ cwd: repoDir });
       assert.equal(checkOk.ok, true, checkOk.errors.join('\n'));
