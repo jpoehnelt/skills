@@ -5,7 +5,7 @@ description: Find, model, check, and visualize state machines with Stately and i
 
 # Stately
 
-Repo facts come from `AGENTS.md` or `CLAUDE.md`. Read them for the flow's source and test entry points, the test commands, and the comparison base for a review.
+Repo facts come from `AGENTS.md`. Read them for the flow's source and test entry points, the test commands, and the comparison base for a review.
 
 Read the shared rules at the top of [Stately workflows](references/workflows.md), then follow the section that matches the request.
 

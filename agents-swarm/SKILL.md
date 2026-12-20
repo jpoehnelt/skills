@@ -7,7 +7,7 @@ description: Fan out N parallel subagent workers in one turn, aggregate their re
 
 Fan out N workers, drain them, return one report. Keep a todo list with one entry per phase: Frame, Fan out, Aggregate, Report.
 
-Repo facts (from AGENTS.md or CLAUDE.md): the local run command and whether parallel instances in separate worktrees get their own ports and data.
+Repo facts (from AGENTS.md): the local run command and whether parallel instances in separate worktrees get their own ports and data.
 
 ## Phase A: Frame
 
@@ -22,7 +22,7 @@ Repo facts (from AGENTS.md or CLAUDE.md): the local run command and whether para
 
 ## Phase B: Fan out
 
-Spawn all N workers in one turn as parallel subagents, using a smaller, faster model for workers. Run them in the background if the client supports it so they run concurrently, then collect each result when it completes. (Claude Code: the Agent tool; Codex: its subagent/collaboration tool.) If the client caps concurrent subagents, run the slices in batches within that cap; if it cannot spawn subagents, run them sequentially in the main thread.
+Spawn all N workers in one turn as parallel subagents, using a smaller, faster model for workers. Run them in the background if the client supports it so they run concurrently, then collect each result when it completes. (Codex: its subagent/collaboration tool.) If the client caps concurrent subagents, run the slices in batches within that cap; if it cannot spawn subagents, run them sequentially in the main thread.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Workers report exactly one of:
 

@@ -7,7 +7,7 @@ description: Prove a migration, module split, library swap, datastore or deploy-
 
 Prove the retired surface is gone, the replacement is adopted, and the integrated build passes.
 
-Repo facts (from AGENTS.md or CLAUDE.md): the compatibility promise (whether old paths may coexist and how a retained shim is marked), check and test commands, generated artifacts and how to refresh them, cross-package contracts, the local dev or health endpoints a live check can probe, and who owns deploy and rollback procedures.
+Repo facts (from AGENTS.md): the compatibility promise (whether old paths may coexist and how a retained shim is marked), check and test commands, generated artifacts and how to refresh them, cross-package contracts, the local dev or health endpoints a live check can probe, and who owns deploy and rollback procedures.
 
 ## Declare the proof first
 

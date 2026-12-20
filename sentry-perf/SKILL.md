@@ -5,7 +5,7 @@ description: Find and fix performance regressions from Sentry spans, transaction
 
 # Sentry performance analysis
 
-Repo facts (read from AGENTS.md or CLAUDE.md; verify in Sentry): Sentry organization, region, and project; environment names and hosts; where tracing and sample rates are configured; custom `span.op` names; where dashboards and alerts are defined (UI or infrastructure as code); and the repo's check and PR commands.
+Repo facts (read from AGENTS.md; verify in Sentry): Sentry organization, region, and project; environment names and hosts; where tracing and sample rates are configured; custom `span.op` names; where dashboards and alerts are defined (UI or infrastructure as code); and the repo's check and PR commands.
 
 Use eng-benchmark-checklist before reporting a number or choosing a fix. Discover the callable Sentry tools and confirm coordinates as in sentry-bugfix.
 

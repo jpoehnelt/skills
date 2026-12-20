@@ -9,14 +9,14 @@ Use this when you produce a performance number or evaluation result: a before an
 
 For a quick ballpark the user asked for, one run is enough. Still check questions 4 and 7 and say it is one run. A choice between options is never a ballpark.
 
-Repo facts (from AGENTS.md or CLAUDE.md, or a harness README): the repo's load and benchmark harnesses, their default targets, metrics endpoints to scrape during a run, and any AST keep-list or suppression allowlist for eval runs.
+Repo facts (from AGENTS.md, or a harness README): the repo's load and benchmark harnesses, their default targets, metrics endpoints to scrape during a run, and any AST keep-list or suppression allowlist for eval runs.
 
 ## Pre-run contamination gate
 
 Before running a benchmark, eval sweep, or agent comparison, verify the fixture environment is uncontaminated:
 
 - **No leaked end-state or design docs:** confirm the benchmark checkout contains no `END_STATE.md`, solution notes, or post-fix design docs that give away answers.
-- **Isolated `HOME` and skills:** run with an isolated `HOME` (or explicit config flags) so global `~/.claude/skills`, user shell hooks, or personal dotfiles cannot bleed into the measured run.
+- **Isolated `HOME` and skills:** run with an isolated `HOME` (or explicit config flags) so user shell hooks, or personal dotfiles cannot bleed into the measured run.
 - **Human-reviewed keep-list:** when preserving public signatures or fixtures via an AST-derived keep-list, confirm the list was reviewed by a human before running the sweep.
 - **Enforced suppression allowlist:** lock `ast-grep-ignore` (or linter suppressions) to an explicit rule-ID allowlist so runs cannot silently suppress failing rules to game the score.
 

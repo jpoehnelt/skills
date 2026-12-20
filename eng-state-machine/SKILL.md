@@ -9,7 +9,7 @@ A status column that any code path can set drifts: two writers race, a rejected 
 
 Use one when more than one code path changes the status, a move has preconditions, or other work reacts to a move. A flag with one writer and no reactions stays a boolean.
 
-Repo facts (from AGENTS.md or CLAUDE.md): the machine helper and where machines live, the transition write helper and transaction API, where transition history or an outbox lives, the lint or check that flags direct status writes, the error convention for rejected moves, and the test runner.
+Repo facts (from AGENTS.md): the machine helper and where machines live, the transition write helper and transaction API, where transition history or an outbox lives, the lint or check that flags direct status writes, the error convention for rejected moves, and the test runner.
 
 ## Define the machine
 

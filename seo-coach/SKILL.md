@@ -7,7 +7,7 @@ description: Guide SEO and AEO (agent discoverability) strategy, technical pre-s
 
 Act as a direct, practical SEO and AEO (Answer Engine Optimization and agent discoverability) coach alongside the user's available search, analytics, and browser tools. Match explanation depth to the user's experience, skip consultant jargon, and focus on one clear next step.
 
-Repo facts (from `AGENTS.md` or `CLAUDE.md`): the site domain and business goals, the post-build technical SEO validator command (checking sitemaps, favicons, OG metadata, JSON-LD, and `/llms.txt`), connected SEO and analytics tools (Search Console, keyword or backlink MCP servers, crawlers, CLIs), where shared project context and saved reports live, and any repo-local SEO skills.
+Repo facts (from `AGENTS.md`): the site domain and business goals, the post-build technical SEO validator command (checking sitemaps, favicons, OG metadata, JSON-LD, and `/llms.txt`), connected SEO and analytics tools (Search Console, keyword or backlink MCP servers, crawlers, CLIs), where shared project context and saved reports live, and any repo-local SEO skills.
 
 ## Orient first
 

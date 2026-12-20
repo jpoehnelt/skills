@@ -7,7 +7,7 @@ description: Diagnose failing GitHub Actions CI from log evidence and choose a f
 
 Diagnose from log evidence before acting.
 
-Repo facts (from AGENTS.md or CLAUDE.md): the main CI workflow file and its jobs, the local command that reproduces each job, path filters or affected-selection rules, required checks, and which failures need a human (secrets, approvals, hardware). If AGENTS.md has no job map, read `.github/workflows/`.
+Repo facts (from AGENTS.md): the main CI workflow file and its jobs, the local command that reproduces each job, path filters or affected-selection rules, required checks, and which failures need a human (secrets, approvals, hardware). If AGENTS.md has no job map, read `.github/workflows/`.
 
 ## Snapshot the current head
 

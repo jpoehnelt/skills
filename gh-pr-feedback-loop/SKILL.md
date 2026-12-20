@@ -7,7 +7,7 @@ description: Publish a GitHub pull request and carry it through CI, review feedb
 
 Carry a PR from creation to a clean head. Merge only with explicit authorization. Prefer `gh` CLI over flaky GitHub MCP wrappers.
 
-Repo facts (from AGENTS.md or CLAUDE.md): validation and check commands, commit and PR title conventions, PR template, required PR metadata (linked issue or ticket, changeset or change note), expected automated reviewers and timeout, post-merge live URLs for web apps, and which gates need a human.
+Repo facts (from AGENTS.md): validation and check commands, commit and PR title conventions, PR template, required PR metadata (linked issue or ticket, changeset or change note), expected automated reviewers and timeout, post-merge live URLs for web apps, and which gates need a human.
 
 ## Establish live state
 

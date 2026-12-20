@@ -265,7 +265,7 @@ owner, no async step, and no invalid combination as it is, and say why.
 ## Prevent new implicit machines
 
 After the first explicit change, offer this snippet for the repository's
-AGENTS.md or CLAUDE.md, and add it only when the user agrees:
+AGENTS.md, and add it only when the user agrees:
 
 ```md
 - Model a lifecycle with more than two phases, or any phase that crosses an

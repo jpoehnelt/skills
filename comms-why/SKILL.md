@@ -7,7 +7,7 @@ description: Explain why code is shaped the way it is, using git history, PRs, a
 
 Investigate the motivation behind code. `comms-how` explains what code does. This skill explains what forces led to its shape. Be careful and precise. Separate what you know from what you infer.
 
-Repo facts: where the repo keeps design records, ADRs, or plans, if anywhere (`AGENTS.md` or `CLAUDE.md`).
+Repo facts: where the repo keeps design records, ADRs, or plans, if anywhere (`AGENTS.md`).
 
 ## 1. Pin the target and question
 
