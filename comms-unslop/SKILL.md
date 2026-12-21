@@ -1,6 +1,6 @@
 ---
 name: comms-unslop
-description: Cut machine-written patterns from prose and UI chrome while keeping meaning and voice, or flag them without rewriting. Use when planning, building, or reviewing landing pages, or when drafting or editing prose, docs, PR descriptions, commit messages, replies, or UI copy.
+description: Cut machine-written patterns from prose and UI chrome while keeping meaning and voice, or flag them without rewriting. Use when planning, building, or reviewing web pages or UI chrome, or when drafting or editing prose, docs, PR descriptions, commit messages, replies, or UI copy.
 ---
 
 # Unslop
@@ -72,10 +72,10 @@ Run the repo's automated prose, brand-term, and frontmatter checks first so mech
 
 ## UI chrome
 
-For landing pages, apply these rules before choosing a layout and again when reviewing the rendered page.
+Apply these rules to every web surface (landing pages, app screens, docs, dialogs, and cards) before choosing a layout and again when reviewing the rendered page.
 
-- **Labels above the hero headline.** Open the hero with the headline. Add a badge, pill, or plain eyebrow label above it only when the user requests one or the accepted design includes it. Apply the same rule to template defaults. Put verified details that help visitors decide in supporting copy. Put setup instructions in the docs.
-- **Decorative section labels.** Remove category chips used as section labels, decorative tags, and version or status badges with no meaningful state. Use numbered labels for actual sequences. Keep labels that communicate meaningful state and chips that serve a user action.
+- **Eyebrows, kickers, and overlines.** Ban small uppercase or wide-tracked labels (eyebrows, kickers, overlines, pretitles), category pills, and badges above any heading (`h1` to `h6`, page header, section, card, or modal) unless the user explicitly asks for one. Open directly with the heading. Remove `eyebrow`, `kicker`, `overline`, and `pretitle` props and template defaults from shared components. Put context in supporting copy, and keep only real navigation breadcrumbs (`<nav aria-label="Breadcrumb">`) or live entity state.
+- **Decorative tags and badges.** Remove non-interactive category chips, decorative tags, and version or status badges with no meaningful state. Use numbered labels for actual sequences. Keep badges that communicate live state and chips that serve a user action.
 - **Repeated feature cards.** Use a list for peer features that need only a short explanation. Give the main claim room for a concrete example or real product screenshot. Use a card grid when visitors need to scan or compare distinct items.
 - **Unsourced proof.** Verify metrics, customer logos, testimonials, and status claims against their sources. Omit unsupported claims and any proof block that would be empty.
 - **Decorative motion.** Remove pulsing dots on static labels, blinking cursors on static text, and repeated scroll reveals. Use motion to show a meaningful change or direct attention to an important element.
@@ -89,6 +89,6 @@ For landing pages, apply these rules before choosing a layout and again when rev
 - Dates, metrics, emails, and pricing claims match code or typed constants.
 - No em dashes, emojis, curly quotes, title case headings, or words from the AI vocabulary or metaphor noun lists remain.
 - Paragraphs have no stacked participial tails, repeated scope openers, humanizer gimmicks, or prose repeating table values.
-- Every sentence states a fact, instruction, or number. UI surfaces have no decorative pills, glows, grids, or unrequested filter bars.
-- On a rendered landing page, check the first viewport at phone and desktop widths. Each label above the hero headline was requested or shown in the accepted design. Each proof claim has a source.
+- Every sentence states a fact, instruction, or number. UI surfaces have no eyebrows, kickers, overlines, decorative pills, glows, grids, or unrequested filter bars.
+- On rendered pages, check the first viewport and every section at phone and desktop widths: zero unrequested eyebrows, kickers, overlines, or badges above headings, and every proof claim has a source.
 - Meaning, technical accuracy, and the author's stated uncertainty are unchanged.

@@ -24,12 +24,13 @@ Assert these checks on every audited route and viewport:
 - **Accessibility and contrast:** run `@axe-core/playwright` (or the repo's axe check) in both light and dark modes with zero color-contrast, landmark, or heading-outline violations.
 - **Asset, favicon, and metadata parity:** verify `favicon.ico`, `og:image`, and all rendered `<img>` assets load with HTTP 200 and non-zero natural dimensions. On site migrations, diff rendered images against the live baseline so no page assets drop silently.
 - **Runtime cleanliness:** zero uncaught page errors, failed asset requests, or `securitypolicyviolation` CSP events.
+- **No eyebrow, kicker, or overline slop:** query every heading (`h1` to `h6`) and inspect its immediately preceding non-interactive sibling (outside `<nav aria-label="Breadcrumb">`); flag as P1 any short label rendered uppercase (`text-transform: uppercase` or all-caps text) or wide-tracked (`letter-spacing >= 0.06em`) above a heading unless the user explicitly requested it.
 
 ## 3. Apply the anti-slop visual checklist
 
 Inspect every captured screenshot directly and flag any P0 (broken layout, overflow, unreadable contrast, missing image) or P1 (visual clutter, slop, raw internals):
 
-- Apply the UI chrome rules in `comms-unslop` to the first viewport and the full page at both widths. On landing pages, flag pills, pretitles, or eyebrows above the hero headline unless the user requested them or the accepted design includes them. Check template defaults too.
+- Apply the UI chrome rules in `comms-unslop` to the first viewport and the full page at both widths on every page, not just landing pages. Flag any eyebrow, kicker, overline, pretitle, pill, or badge above any heading (hero, section, card, page header, or modal) unless the user explicitly requested it. Check shared templates and component defaults too.
 - Flag filler sections, repeated cards that serve no comparison or scanning need, and static elements that animate for attention. Check the source for each visible metric, testimonial, customer logo, and status claim.
 - No internal jargon, debug strings, or implementation labels exposed in user-facing UI.
 - No raw unmapped enum strings (such as `not_stated`, `snake_case`, or `undefined`) rendered in templates.
@@ -44,4 +45,4 @@ Inspect every captured screenshot directly and flag any P0 (broken layout, overf
 
 - Desktop (`1280px`) and mobile (`375px`) screenshots were captured after the final edit and visually inspected.
 - Every screenshot is embedded or attached as an artifact; the user was not asked to open `localhost`.
-- Zero horizontal overflow, zero axe contrast violations, valid favicon and OG assets, and zero anti-slop P0 or P1 findings remain.
+- Zero horizontal overflow, zero axe contrast violations, zero unrequested eyebrows, kickers, or overlines above headings, valid favicon and OG assets, and zero anti-slop P0 or P1 findings remain.

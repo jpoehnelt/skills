@@ -11,7 +11,7 @@ Repo facts (from AGENTS.md): where decks and notes live, how to preview them, an
 
 ## Shape
 
-- One idea per slide. The title states the slide's claim as a sentence; the body is the evidence.
+- One idea per slide. The title states the slide's claim as a sentence; the body is the evidence. Skip uppercase eyebrow or kicker labels above slide titles.
 - Keep slide text light; explanation and caveats go in the notes.
 - Read in order, the titles tell the argument.
 
