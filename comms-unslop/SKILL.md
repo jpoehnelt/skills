@@ -72,15 +72,15 @@ Run the repo's automated prose, brand-term, and frontmatter checks first so mech
 
 ## UI chrome
 
-Apply these rules to every web surface (landing pages, app screens, docs, dialogs, and cards) before choosing a layout and again when reviewing the rendered page.
+Apply these rules to every web surface (landing pages, app screens, docs, dialogs, and cards) before choosing a layout and again when reviewing the rendered page. Ground layouts in the repo's own tokens so avoiding Wave 1 SaaS defaults (dark slate, purple glows, `Inter`) does not collapse into Wave 2 defaults (warm parchment, single italicized serif accent words, ghost step numerals). See [UI slop patterns](./references/ui-slop-patterns.md).
 
 - **Eyebrows, kickers, and overlines.** Ban small uppercase or wide-tracked labels (eyebrows, kickers, overlines, pretitles), category pills, and badges above any heading (`h1` to `h6`, page header, section, card, or modal) unless the user explicitly asks for one. Open directly with the heading. Remove `eyebrow`, `kicker`, `overline`, and `pretitle` props and template defaults from shared components. Put context in supporting copy, and keep only real navigation breadcrumbs (`<nav aria-label="Breadcrumb">`) or live entity state.
-- **Decorative tags and badges.** Remove non-interactive category chips, decorative tags, and version or status badges with no meaningful state. Use numbered labels for actual sequences. Keep badges that communicate live state and chips that serve a user action.
-- **Repeated feature cards.** Use a list for peer features that need only a short explanation. Give the main claim room for a concrete example or real product screenshot. Use a card grid when visitors need to scan or compare distinct items.
-- **Unsourced proof.** Verify metrics, customer logos, testimonials, and status claims against their sources. Omit unsupported claims and any proof block that would be empty.
-- **Decorative motion.** Remove pulsing dots on static labels, blinking cursors on static text, and repeated scroll reveals. Use motion to show a meaningful change or direct attention to an important element.
-- **Ornamental backgrounds.** Radial hero glows, decorative grid or dot-matrix backgrounds, and two-tone or gradient heading text. Use a flat surface and one text color.
-- **Card-in-card wrappers.** Multi-band cards (header bar, body, muted footer bar) around content that already sits in a section, or a card per paragraph. Use whitespace and hairlines instead.
+- **Decorative tags, badges, and icons.** Remove non-interactive category chips, decorative tags, `Sparkles` icons on routine controls, pastel `PRO`/`AI`/`NEW` pills, fake `Cmd+K` search boxes, and version or status badges with no live state. Use numbered labels only for real sequences, never ghost `01`/`02`/`03` numerals on peer items. Keep badges that communicate live state and chips that serve a user action.
+- **Repeated feature cards and dashboard KPI strips.** Use a list or table for peer features that need only a short explanation instead of 3-card icon-in-a-tinted-box grids, forced Bento mosaics, canned dark rounded bottom CTA slabs, or uniform 4-card KPI strips with mandatory percentage pills and unscaled sparklines. Give the main claim room for a concrete example or real product screenshot.
+- **Unsourced proof.** Verify metrics, customer logos, testimonials, and status claims against their sources. Omit unsupported claims, placeholder `"Alex M."` quotes, 5-star pills, and any proof block that would be empty.
+- **Decorative motion and fake interactivity.** Remove pulsing dots on static labels, blinking cursors on static text, repeated scroll reveals, bouncy or elastic easing, and hover-lift, glow, or pointer cursors on non-interactive cards. Use crisp deceleration motion only to show a meaningful change.
+- **Ornamental backgrounds, borders, and chrome.** Ban radial hero glows, decorative grid or dot-matrix backgrounds, glassmorphism over blobs, fake macOS traffic-light window dots, thick side-stripe borders (`border-l-4`) on routine cards, gradient-clipped text, and single italicized accent words in headlines. Use a flat surface and one text color.
+- **Card-in-card wrappers and modal reflex.** Avoid multi-band cards (header bar, body, muted footer bar) around content that already sits in a section, a card per paragraph, or modal dialogs for simple inline edits. Use whitespace, hairlines, and inline editing instead.
 - **Unrequested chrome.** Filter bars, search boxes, sort toggles, count badges, and decorative icons on every alert or heading that the task did not ask for. Cut them.
 
 ## Verify
@@ -89,6 +89,6 @@ Apply these rules to every web surface (landing pages, app screens, docs, dialog
 - Dates, metrics, emails, and pricing claims match code or typed constants.
 - No em dashes, emojis, curly quotes, title case headings, or words from the AI vocabulary or metaphor noun lists remain.
 - Paragraphs have no stacked participial tails, repeated scope openers, humanizer gimmicks, or prose repeating table values.
-- Every sentence states a fact, instruction, or number. UI surfaces have no eyebrows, kickers, overlines, decorative pills, glows, grids, or unrequested filter bars.
+- Every sentence states a fact, instruction, or number. UI surfaces have no eyebrows, kickers, overlines, decorative pills, side-stripe card borders, icon-box grids, fake window chrome, glows, grids, non-interactive hover lifts, or unrequested filter bars.
 - On rendered pages, check the first viewport and every section at phone and desktop widths: zero unrequested eyebrows, kickers, overlines, or badges above headings, and every proof claim has a source.
 - Meaning, technical accuracy, and the author's stated uncertainty are unchanged.
