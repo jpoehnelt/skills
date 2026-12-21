@@ -19,9 +19,9 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 ## Decide the experience
 
 - Inspect the existing surface: a supplied screenshot, a focused story, or the running app. State the user's task, how often they do it, and the friction the change removes.
-- Choose the smallest presentation that serves the task. Prefer contextual help over persistent copy in navigation, and keep instructions needed to complete an action visible. Do not add decorative eyebrow badges, status pills, hero glows, background grids, card-in-card wrappers, or unrequested filter bars.
+- Choose the smallest presentation that serves the task. Prefer contextual help over persistent copy in navigation, and keep instructions needed to complete an action visible. Ban eyebrows, kickers, and overlines (small uppercase or wide-tracked labels above headings, cards, or section headers), decorative badges, status pills, hero glows, background grids, card-in-card wrappers, and unrequested filter bars. Never add `eyebrow`, `kicker`, `overline`, or `pretitle` props to shared hero, page-header, section, or card components.
 - On documentation and guide pages, bound visual density: show one worked example at a time (or collapsible disclosures) with distinct tab labels, collapse code snippets past ~25 lines while keeping full-file copy, switch tab bars with more than 5 items to a native `<select>`, and avoid repeating the same catalog multiple times on one index page.
-- For landing pages, read the UI chrome rules in `comms-unslop` before choosing the hero and section layout. Use project content to decide which sections the page needs. Inspect shared hero components for default badges or copy before reusing them.
+- Read the UI chrome rules in `comms-unslop` before choosing page, hero, or section layouts. Use project content to decide which sections the page needs. Inspect shared hero, page-header, and section components for default eyebrows, badges, or copy before reusing them.
 - Preserve hierarchy, density, and scan order at phone and laptop widths with realistic content. Size inline micro-visualizations (sparklines, mini-grids, status glyphs) to match their adjacent text line height, and omit empty caption or legend spacers when unused. Contextual help must work by pointer, keyboard, and touch without triggering adjacent actions or moving focus.
 - A persistent notice or banner needs a defined audience, observable rendering condition, supported user action, and either a permanent invariant or a named owner and removal condition.
 
@@ -49,7 +49,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 - Start the dev server with a dynamic port (`--port 0` when supported) and poll its health endpoint until HTTP 200 before navigating in a browser.
 - Verify `scrollWidth <= clientWidth` at **360px** and **1280px** with long realistic data (64-character identifiers, wide tables, editor toolbars), in both light and dark modes, by keyboard only, and with reduced motion on. When a page uses scroll-spy navigation, verify the active highlight resets at `y=0` after scrolling down and returning to the top.
 - When form actions appear after an edit, verify that the focused field stays in place and that related buttons wrap together in narrow containers.
-- For landing pages, review the first viewport and full page at both widths against the UI chrome rules in `comms-unslop`. Check the rendered output of shared components for labels the page itself may never declare.
+- Review the first viewport and full page at both widths against the UI chrome rules in `comms-unslop`. Check the rendered output of shared components for unrequested eyebrows, kickers, overlines, or badges above any heading.
 - Capture and embed screenshots for the PR (never ask the user to open `localhost`). Use `ui-audit-loop` for full multi-route visual audits. After a cross-cutting CSS or layout pass, re-capture every referenced screenshot target so no stale images remain.
 
 ## Verify
@@ -58,4 +58,4 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 - Check, lint (including token and theme-color rules), test, build, and Storybook build (when stories changed) pass.
 - `scrollWidth <= clientWidth` verified at 360px and 1280px with zero unguarded `100vw` or `50vw` rules.
 - Light and dark semantic contrast, keyboard focus return, draft reset on navigation, disabled link suppression, and reduced motion verified in the rendered UI.
-- No hard-coded colors, valid heading outline, failed reads not shown as empty editable state.
+- No hard-coded colors, no unrequested eyebrows, kickers, or overlines above headings, valid heading outline, and failed reads not shown as empty editable state.

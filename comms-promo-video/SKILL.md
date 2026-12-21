@@ -31,7 +31,7 @@ Repo facts (from AGENTS.md): brand tokens (palette, display and body fonts, radi
 ## 3. Match the product's brand
 
 - Derive palette, fonts, radii, and motion curves from the product's real design tokens. Keep a 60-30-10 color balance: one ground, secondary surfaces, and at most one hero accent element per frame.
-- Do not default to purple gradients, neon glows on every card, or fallback system fonts unless the product's own brand uses them.
+- Do not default to purple gradients, neon glows on every card, uppercase eyebrow or kicker labels above title cards, or fallback system fonts unless the product's own brand uses them.
 - Size hero type for mobile feeds: 80 to 140px at 1080px wide (9:16), or 100 to 160px at 1920px wide (16:9). Use tight display tracking, weight 600 or above for headlines, and `tabular-nums` for animated counters.
 - Respect platform safe zones: keep critical text and UI inside the middle 75% vertically for 9:16 social feeds (platform chrome covers top and bottom) and clear of frame edges on 16:9.
 
