@@ -25,13 +25,14 @@ Assert these checks on every audited route and viewport:
 - **Asset, favicon, and metadata parity:** verify `favicon.ico`, `og:image`, and all rendered `<img>` assets load with HTTP 200 and non-zero natural dimensions. On site migrations, diff rendered images against the live baseline so no page assets drop silently.
 - **Runtime cleanliness:** zero uncaught page errors, failed asset requests, or `securitypolicyviolation` CSP events.
 - **No eyebrow, kicker, or overline slop:** query every heading (`h1` to `h6`) and inspect its immediately preceding non-interactive sibling (outside `<nav aria-label="Breadcrumb">`); flag as P1 any short label rendered uppercase (`text-transform: uppercase` or all-caps text) or wide-tracked (`letter-spacing >= 0.06em`) above a heading unless the user explicitly requested it.
+- **No decorative CSS slop:** inspect rendered styles on every audited route and flag as P1 any `background-clip: text` decorative gradient heading, routine card or list item with a thick side-stripe border (`border-left-width >= 3px` outside semantic alerts), or non-interactive container (`div`, `article`, `section` without a link, button, or interactive ARIA role) styled with `cursor: pointer` or hover-lift transforms.
 
 ## 3. Apply the anti-slop visual checklist
 
 Inspect every captured screenshot directly and flag any P0 (broken layout, overflow, unreadable contrast, missing image) or P1 (visual clutter, slop, raw internals):
 
 - Apply the UI chrome rules in `comms-unslop` to the first viewport and the full page at both widths on every page, not just landing pages. Flag any eyebrow, kicker, overline, pretitle, pill, or badge above any heading (hero, section, card, page header, or modal) unless the user explicitly requested it. Check shared templates and component defaults too.
-- Flag filler sections, repeated cards that serve no comparison or scanning need, and static elements that animate for attention. Check the source for each visible metric, testimonial, customer logo, and status claim.
+- Flag Wave 1 and Wave 2 template clichés: dark-slate/purple glows or unrequested parchment + single italicized accent-word headlines, icon-in-a-tinted-box card grids, forced Bento grids, uniform 4-card KPI strips with mandatory delta pills or unscaled sparklines, ghost `01`/`02`/`03` numerals on non-sequences, fake macOS traffic-light chrome, glassmorphism over blobs, `Sparkles` icons on routine controls, canned dark bottom CTA slabs, and static elements that animate for attention. Check the source for each visible metric, testimonial, customer logo, and status claim.
 - No internal jargon, debug strings, or implementation labels exposed in user-facing UI.
 - No raw unmapped enum strings (such as `not_stated`, `snake_case`, or `undefined`) rendered in templates.
 - No overlapping controls, clipped buttons, or unreadable muted text on subtle surfaces.
