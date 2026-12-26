@@ -51,6 +51,7 @@ Reuse a fixed pool of workspaces instead of creating fresh clones, especially wh
 
 - Create a workspace once: `jj workspace add ../<repo>-agent-1 --name agent-1`
 - Reset it for the next task: `jj git fetch && jj new main@origin`
+- Read and edit files strictly under the acquired workspace path (or via `jj file show -r main@origin 'file:<path>'`), never the primary checkout, which can lag behind `main@origin`.
 - Shut down any per-workspace build daemon before removing a workspace:
   ```bash
   <shutdown-build-daemon>
@@ -89,6 +90,7 @@ jj op restore <op-id>
 ## Review checklist
 
 - New work started from `main@origin` (not a stale local `main` or merged PR bookmark).
+- All file reads and edits targeted the active workspace path (not a stale primary checkout).
 - No mutating `git` commands were run inside a `.jj/` checkout.
 - `gh pr create` passed `--head <bookmark>` explicitly.
 - Any temporary workspace had its build daemon shut down and was removed with `jj workspace forget`.
