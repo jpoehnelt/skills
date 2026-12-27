@@ -51,6 +51,7 @@ Repo facts (from AGENTS.md or the app's AGENTS.md): where shared primitives and 
 - When form actions appear after an edit, verify that the focused field stays in place and that related buttons wrap together in narrow containers.
 - Review the first viewport and full page at both widths against the UI chrome rules in `comms-unslop`. Check the rendered output of shared components for unrequested eyebrows, kickers, overlines, or badges above any heading.
 - Capture and embed screenshots for the PR (never ask the user to open `localhost`). Use `ui-audit-loop` for full multi-route visual audits. After a cross-cutting CSS or layout pass, re-capture every referenced screenshot target so no stale images remain.
+- Mask volatile values (generated prices, counts, timestamps, live metrics) in visual-proof captures instead of disabling proofs: add `data-screenshot-mask` on container-fixed elements (block, grid/flex cell, `<tbody>`, `<input>`, or fixed `min-width` span, never `display: inline` where width shifts reflow neighboring text), or use per-route or per-story mask selectors (`parameters.screenshots.mask` in Storybook) with a neutral mask color.
 
 ## Verify
 
